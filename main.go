@@ -1,7 +1,143 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+
+	"github.com/al0ni/assignment1/bank"
+	"github.com/al0ni/assignment1/company"
+	"github.com/al0ni/assignment1/library"
+	"github.com/al0ni/assignment1/shapes"
+)
+
+var scanner = bufio.NewScanner(os.Stdin)
+
+func readLine(prompt string) string {
+	fmt.Print(prompt)
+	if !scanner.Scan() {
+		os.Exit(0)
+	}
+	return strings.TrimSpace(scanner.Text())
+}
 
 func main() {
-	fmt.Println("Assignment 1 - Go Basics")
+	books := library.NewLibrary()
+	account := bank.BankAccount{AccountNumber: "A1", HolderName: "Alua Rakhimzhanova"}
+	for {
+		fmt.Println(`=== Main Menu ===
+1. Library
+2. Shapes
+3. Company
+4. Bank
+0. Exit`)
+		switch readLine("> ") {
+		case "1":
+			libraryMenu(books)
+		case "2":
+			shapes.Demo()
+		case "3":
+			company.Demo()
+		case "4":
+			bankMenu(&account)
+		case "0":
+			return
+		default:
+			fmt.Println("Invalid choice.")
+		}
+	}
+}
+
+func libraryMenu(books *library.Library) {
+	for {
+		fmt.Println(`=== Library ===
+1. Add book
+2. Borrow book
+3. Return book
+4. List available books
+0. Back`)
+		switch readLine("> ") {
+		case "1":
+			book := library.Book{}
+			book.ID = readLine("ID: ")
+			book.Title = readLine("Title: ")
+			book.Author = readLine("Author: ")
+			if err := books.AddBook(book); err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book added.")
+			}
+		case "2":
+			id := readLine("ID: ")
+			if err := books.BorrowBook(id); err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book borrowed.")
+			}
+		case "3":
+			id := readLine("ID: ")
+			if err := books.ReturnBook(id); err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book returned.")
+			}
+		case "4":
+			available := books.ListAvailableBooks()
+			if len(available) == 0 {
+				fmt.Println("No available books.")
+			}
+			for _, book := range available {
+				fmt.Printf("%s: %s by %s\n", book.ID, book.Title, book.Author)
+			}
+		case "0":
+			return
+		default:
+			fmt.Println("Invalid choice.")
+		}
+	}
+}
+
+func bankMenu(account *bank.BankAccount) {
+	for {
+		fmt.Println(`=== Bank ===
+1. Deposit
+2. Withdraw
+3. Balance
+4. Transaction history
+0. Back`)
+		choice := readLine("> ")
+		switch choice {
+		case "1", "2":
+			amount, err := strconv.ParseFloat(readLine("Amount: "), 64)
+			if err != nil {
+				fmt.Println("Invalid amount.")
+				continue
+			}
+			if choice == "1" {
+				err = account.Deposit(amount)
+			} else {
+				err = account.Withdraw(amount)
+			}
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Printf("Balance: %.2f\n", account.GetBalance())
+			}
+		case "3":
+			fmt.Printf("Balance: %.2f\n", account.GetBalance())
+		case "4":
+			if len(account.Transactions) == 0 {
+				fmt.Println("No transactions.")
+			}
+			for _, transaction := range account.Transactions {
+				fmt.Println(transaction)
+			}
+		case "0":
+			return
+		default:
+			fmt.Println("Invalid choice.")
+		}
+	}
 }
