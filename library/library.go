@@ -2,7 +2,7 @@ package library
 
 import (
 	"fmt"
-	"sort"
+
 	"strings"
 )
 
@@ -86,10 +86,6 @@ func (library *Library) ListAvailableBooks() []Book {
 			availableBooks = append(availableBooks, book)
 		}
 	}
-
-	sort.Slice(availableBooks, func(first, second int) bool {
-		return availableBooks[first].ID < availableBooks[second].ID
-	})
 
 	return availableBooks
 }
