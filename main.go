@@ -24,7 +24,7 @@ func readLine(prompt string) string {
 }
 
 func main() {
-	books := library.NewLibrary()
+	bookLibrary := library.NewLibrary()
 	account := bank.BankAccount{AccountNumber: "A1", HolderName: "Alua Rakhimzhanova"}
 	for {
 		fmt.Println(`=== Main Menu ===
@@ -35,7 +35,7 @@ func main() {
 0. Exit`)
 		switch readLine("> ") {
 		case "1":
-			libraryMenu(books)
+			libraryMenu(bookLibrary)
 		case "2":
 			shapes.Demo()
 		case "3":
@@ -50,7 +50,7 @@ func main() {
 	}
 }
 
-func libraryMenu(books *library.Library) {
+func libraryMenu(bookLibrary *library.Library) {
 	for {
 		fmt.Println(`=== Library ===
 1. Add book
@@ -64,27 +64,27 @@ func libraryMenu(books *library.Library) {
 			book.ID = readLine("ID: ")
 			book.Title = readLine("Title: ")
 			book.Author = readLine("Author: ")
-			if err := books.AddBook(book); err != nil {
+			if err := bookLibrary.AddBook(book); err != nil {
 				fmt.Println("Error:", err)
 			} else {
 				fmt.Println("Book added.")
 			}
 		case "2":
 			id := readLine("ID: ")
-			if err := books.BorrowBook(id); err != nil {
+			if err := bookLibrary.BorrowBook(id); err != nil {
 				fmt.Println("Error:", err)
 			} else {
 				fmt.Println("Book borrowed.")
 			}
 		case "3":
 			id := readLine("ID: ")
-			if err := books.ReturnBook(id); err != nil {
+			if err := bookLibrary.ReturnBook(id); err != nil {
 				fmt.Println("Error:", err)
 			} else {
 				fmt.Println("Book returned.")
 			}
 		case "4":
-			available := books.ListAvailableBooks()
+			available := bookLibrary.ListAvailableBooks()
 			if len(available) == 0 {
 				fmt.Println("No available books.")
 			}
