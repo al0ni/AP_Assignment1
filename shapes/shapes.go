@@ -1,6 +1,10 @@
 package shapes
 
-import "math"
+import (
+	"fmt"
+	"math"
+	"strings"
+)
 
 type Shape interface {
 	Area() float64
@@ -63,4 +67,17 @@ func (triangle Triangle) Area() float64 {
 
 func (triangle Triangle) Perimeter() float64 {
 	return triangle.SideA + triangle.SideB + triangle.SideC
+}
+
+func Demo() {
+	figures := []Shape{
+		Rectangle{Width: 3, Height: 4},
+		Circle{Radius: 1},
+		Square{Side: 2},
+		Triangle{SideA: 3, SideB: 4, SideC: 5},
+	}
+	for _, shape := range figures {
+		name := strings.TrimPrefix(fmt.Sprintf("%T", shape), "shapes.")
+		fmt.Printf("%s area: %.2f perimeter: %.2f\n", name, shape.Area(), shape.Perimeter())
+	}
 }
