@@ -33,7 +33,8 @@ func main() {
 3. Company
 4. Bank
 0. Exit`)
-		switch readLine("> ") {
+		choice := readLine("> ")
+		switch choice {
 		case "1":
 			libraryMenu(bookLibrary)
 		case "2":
@@ -58,27 +59,31 @@ func libraryMenu(bookLibrary *library.Library) {
 3. Return book
 4. List available books
 0. Back`)
-		switch readLine("> ") {
+		choice := readLine("> ")
+		switch choice {
 		case "1":
 			book := library.Book{}
 			book.ID = readLine("ID: ")
 			book.Title = readLine("Title: ")
 			book.Author = readLine("Author: ")
-			if err := bookLibrary.AddBook(book); err != nil {
+			err := bookLibrary.AddBook(book)
+			if err != nil {
 				fmt.Println("Error:", err)
 			} else {
 				fmt.Println("Book added.")
 			}
 		case "2":
 			id := readLine("ID: ")
-			if err := bookLibrary.BorrowBook(id); err != nil {
+			err := bookLibrary.BorrowBook(id)
+			if err != nil {
 				fmt.Println("Error:", err)
 			} else {
 				fmt.Println("Book borrowed.")
 			}
 		case "3":
 			id := readLine("ID: ")
-			if err := bookLibrary.ReturnBook(id); err != nil {
+			err := bookLibrary.ReturnBook(id)
+			if err != nil {
 				fmt.Println("Error:", err)
 			} else {
 				fmt.Println("Book returned.")
@@ -110,7 +115,8 @@ func bankMenu(account *bank.BankAccount) {
 		choice := readLine("> ")
 		switch choice {
 		case "1", "2":
-			amount, err := strconv.ParseFloat(readLine("Amount: "), 64)
+			input := readLine("Amount: ")
+			amount, err := strconv.ParseFloat(input, 64)
 			if err != nil {
 				fmt.Println("Invalid amount.")
 				continue

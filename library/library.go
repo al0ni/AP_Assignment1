@@ -1,10 +1,6 @@
 package library
 
-import (
-	"fmt"
-
-	"strings"
-)
+import "fmt"
 
 type Book struct {
 	ID         string
@@ -23,65 +19,59 @@ func NewLibrary() *Library {
 	}
 }
 
-func (library *Library) AddBook(book Book) error {
-	if strings.TrimSpace(book.ID) == "" {
-		return fmt.Errorf("book ID must not be empty")
+func (l *Library) AddBook(book Book) error {
+	if book.ID == "" {
+		return fmt.Errorf("book ID can't be empty")
+	}
+	if book.Author == "" {
+		return fmt.Errorf("author cannot be empty")
+	}
+	if book.Title == "" {
+		return fmt.Errorf("title cannot be empty")
 	}
 
-	if strings.TrimSpace(book.Title) == "" {
-		return fmt.Errorf("book title must not be empty")
+	_, exists := l.books[book.ID]
+	if exists {
+		return fmt.Errorf("book already exists")
 	}
 
-	if strings.TrimSpace(book.Author) == "" {
-		return fmt.Errorf("book author must not be empty")
-	}
+	l.books[book.ID] = book
 
-	if _, exists := library.books[book.ID]; exists {
-		return fmt.Errorf("book with ID %s already exists", book.ID)
-	}
-
-	library.books[book.ID] = book
 	return nil
 }
 
-func (library *Library) BorrowBook(id string) error {
-	book, exists := library.books[id]
-
+func (l *Library) BorrowBook(id string) error {
+	_, exists := l.books[id]
 	if !exists {
-		return fmt.Errorf("book %s not found", id)
+		return fmt.Errorf("Book not found")
 	}
-
+	book := l.books[id]
 	if book.IsBorrowed {
-		return fmt.Errorf("book %s is already borrowed", id)
+		return fmt.Errorf("book is already borrowed")
 	}
-
 	book.IsBorrowed = true
-	library.books[id] = book
-
+	l.books[id] = book
 	return nil
 }
 
-func (library *Library) ReturnBook(id string) error {
-	book, exists := library.books[id]
-
+func (l *Library) ReturnBook(id string) error {
+	_, exists := l.books[id]
 	if !exists {
-		return fmt.Errorf("book %s not found", id)
+		return fmt.Errorf("Book not found")
 	}
-
+	book := l.books[id]
 	if !book.IsBorrowed {
-		return fmt.Errorf("book %s is not borrowed", id)
+		return fmt.Errorf("book is not borrowed")
 	}
-
 	book.IsBorrowed = false
-	library.books[id] = book
-
+	l.books[id] = book
 	return nil
 }
 
-func (library *Library) ListAvailableBooks() []Book {
-	availableBooks := make([]Book, 0)
+func (l *Library) ListAvailableBooks() []Book {
+	availableBooks := []Book{}
 
-	for _, book := range library.books {
+	for _, book := range l.books {
 		if !book.IsBorrowed {
 			availableBooks = append(availableBooks, book)
 		}

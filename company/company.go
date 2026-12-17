@@ -51,7 +51,9 @@ func NewCompany() *Company {
 }
 
 func (company *Company) AddEmployee(id uint64, employee Employee) error {
-	if _, exists := company.employees[id]; exists {
+	_, exists := company.employees[id]
+
+	if exists {
 		return fmt.Errorf("employee with ID %d already exists", id)
 	}
 
@@ -73,11 +75,16 @@ func Demo() {
 	company := NewCompany()
 	full := FullTimeEmployee{ID: 1, Name: "Anna", MonthlySalary: 300000}
 	part := PartTimeEmployee{ID: 2, Name: "Ali", HourlyRate: 2000, HoursWorked: 40}
-	if err := company.AddEmployee(full.ID, full); err != nil {
+	err := company.AddEmployee(full.ID, full)
+
+	if err != nil {
 		fmt.Println("Error:", err)
 		return
 	}
-	if err := company.AddEmployee(part.ID, part); err != nil {
+
+	err = company.AddEmployee(part.ID, part)
+
+	if err != nil {
 		fmt.Println("Error:", err)
 		return
 	}
