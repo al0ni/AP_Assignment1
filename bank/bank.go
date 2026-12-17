@@ -13,12 +13,12 @@ type BankAccount struct {
 }
 
 func (account *BankAccount) Deposit(amount float64) error {
-	if amount <= 0 || math.IsNaN(amount) {
+	if !(amount > 0) {
 		return fmt.Errorf("enter a valid positive amount")
 	}
 
 	newBalance := account.Balance + amount
-	if math.IsInf(newBalance, 1) {
+	if newBalance > math.MaxFloat64 {
 		return fmt.Errorf("amount too large")
 	}
 	account.Balance = newBalance
@@ -28,7 +28,7 @@ func (account *BankAccount) Deposit(amount float64) error {
 }
 
 func (account *BankAccount) Withdraw(amount float64) error {
-	if amount <= 0 || math.IsNaN(amount) {
+	if !(amount > 0) {
 		return fmt.Errorf("enter a valid positive amount")
 	}
 
