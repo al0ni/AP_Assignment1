@@ -41,8 +41,8 @@ Triangle area: 6.00 perimeter: 12.00
 
 ```text
 > 3
-Part-time | ID: 2 | Name: Ali | Hourly rate: 2000.00 | Hours worked: 40.00
-Full-time | ID: 1 | Name: Anna | Monthly salary: 300000.00
+Part-time | ID: 2 | Name: Ali | Hourly rate: 2000 | Hours worked: 40
+Full-time | ID: 1 | Name: Anna | Monthly salary: 300000
 ```
 
 ### 4. Bank

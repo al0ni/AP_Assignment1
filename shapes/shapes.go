@@ -20,8 +20,9 @@ func Demo() {
 
 	names := []string{"Rectangle", "Circle", "Square", "Triangle"}
 	for i, shape := range figures {
-		name := names[i]
-		fmt.Printf("%s area: %.2f perimeter: %.2f\n", name, shape.Area(), shape.Perimeter())
+		area := shape.Area()
+		perimeter := shape.Perimeter()
+		fmt.Printf("%s area: %.2f perimeter: %.2f\n", names[i], area, perimeter)
 	}
 }
 
@@ -71,12 +72,10 @@ type Triangle struct {
 func (triangle Triangle) Area() float64 {
 	halfPerimeter := triangle.Perimeter() / 2
 
-	return math.Sqrt(
-		halfPerimeter *
-			(halfPerimeter - triangle.SideA) *
-			(halfPerimeter - triangle.SideB) *
-			(halfPerimeter - triangle.SideC),
-	)
+	a := halfPerimeter - triangle.SideA
+	b := halfPerimeter - triangle.SideB
+	c := halfPerimeter - triangle.SideC
+	return math.Sqrt(halfPerimeter * a * b * c)
 }
 
 func (triangle Triangle) Perimeter() float64 {

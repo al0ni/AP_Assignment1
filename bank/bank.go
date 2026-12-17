@@ -12,15 +12,17 @@ type BankAccount struct {
 	Transactions  []string
 }
 
+func validAmount(amount float64) bool {
+	return amount > 0 && amount <= math.MaxFloat64
+}
+
 func (account *BankAccount) Deposit(amount float64) error {
-	if math.IsNaN(amount) || math.IsInf(amount, 0) {
-		return fmt.Errorf("invalid amount")
-	}
-	if amount <= 0 {
+	if !validAmount(amount) {
 		return fmt.Errorf("enter a valid positive amount")
 	}
+
 	newBalance := account.Balance + amount
-	if math.IsInf(newBalance, 1) {
+	if newBalance > math.MaxFloat64 {
 		return fmt.Errorf("amount too large")
 	}
 	account.Balance = newBalance
@@ -30,16 +32,14 @@ func (account *BankAccount) Deposit(amount float64) error {
 }
 
 func (account *BankAccount) Withdraw(amount float64) error {
-	if math.IsNaN(amount) || math.IsInf(amount, 0) {
-		return fmt.Errorf("invalid amount")
-	}
-	if amount <= 0 {
+	if !validAmount(amount) {
 		return fmt.Errorf("enter a valid positive amount")
 	}
+
 	if amount > account.Balance {
 		return fmt.Errorf("not enough money")
 	}
-	account.Balance -= amount
+	account.Balance = account.Balance - amount
 	transaction := fmt.Sprintf("Withdraw: %.2f", amount)
 	account.Transactions = append(account.Transactions, transaction)
 	return nil

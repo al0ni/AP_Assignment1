@@ -17,10 +17,12 @@ var scanner = bufio.NewScanner(os.Stdin)
 
 func readLine(prompt string) string {
 	fmt.Print(prompt)
-	if !scanner.Scan() {
+	ok := scanner.Scan()
+	if !ok {
 		os.Exit(0)
 	}
-	return strings.TrimSpace(scanner.Text())
+	line := scanner.Text()
+	return strings.TrimSpace(line)
 }
 
 func main() {
@@ -37,12 +39,16 @@ func main() {
 		switch choice {
 		case "1":
 			libraryMenu(bookLibrary)
+
 		case "2":
 			shapes.Demo()
+
 		case "3":
 			company.Demo()
+
 		case "4":
 			bankMenu(&account)
+
 		case "0":
 			return
 		default:
@@ -72,6 +78,7 @@ func libraryMenu(bookLibrary *library.Library) {
 			} else {
 				fmt.Println("Book added.")
 			}
+
 		case "2":
 			id := readLine("ID: ")
 			err := bookLibrary.BorrowBook(id)
@@ -80,6 +87,7 @@ func libraryMenu(bookLibrary *library.Library) {
 			} else {
 				fmt.Println("Book borrowed.")
 			}
+
 		case "3":
 			id := readLine("ID: ")
 			err := bookLibrary.ReturnBook(id)
@@ -88,14 +96,16 @@ func libraryMenu(bookLibrary *library.Library) {
 			} else {
 				fmt.Println("Book returned.")
 			}
+
 		case "4":
 			available := bookLibrary.ListAvailableBooks()
 			if len(available) == 0 {
 				fmt.Println("No available books.")
 			}
 			for _, book := range available {
-				fmt.Printf("%s: %s by %s\n", book.ID, book.Title, book.Author)
+				fmt.Println(book.ID + ": " + book.Title + " by " + book.Author)
 			}
+
 		case "0":
 			return
 		default:
@@ -129,10 +139,14 @@ func bankMenu(account *bank.BankAccount) {
 			if err != nil {
 				fmt.Println("Error:", err)
 			} else {
-				fmt.Printf("Balance: %.2f\n", account.GetBalance())
+				balance := account.GetBalance()
+				fmt.Printf("Balance: %.2f\n", balance)
 			}
+
 		case "3":
-			fmt.Printf("Balance: %.2f\n", account.GetBalance())
+			balance := account.GetBalance()
+			fmt.Printf("Balance: %.2f\n", balance)
+
 		case "4":
 			if len(account.Transactions) == 0 {
 				fmt.Println("No transactions.")
@@ -140,6 +154,7 @@ func bankMenu(account *bank.BankAccount) {
 			for _, transaction := range account.Transactions {
 				fmt.Println(transaction)
 			}
+
 		case "0":
 			return
 		default:

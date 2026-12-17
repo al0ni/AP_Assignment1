@@ -1,8 +1,6 @@
 package company
 
-import (
-	"fmt"
-)
+import "fmt"
 
 type Employee interface {
 	GetDetails() string
@@ -15,12 +13,8 @@ type FullTimeEmployee struct {
 }
 
 func (employee FullTimeEmployee) GetDetails() string {
-	return fmt.Sprintf(
-		"Full-time | ID: %d | Name: %s | Monthly salary: %.2f",
-		employee.ID,
-		employee.Name,
-		employee.MonthlySalary,
-	)
+	return fmt.Sprint("Full-time | ID: ", employee.ID, " | Name: ", employee.Name,
+		" | Monthly salary: ", employee.MonthlySalary)
 }
 
 type PartTimeEmployee struct {
@@ -31,13 +25,8 @@ type PartTimeEmployee struct {
 }
 
 func (employee PartTimeEmployee) GetDetails() string {
-	return fmt.Sprintf(
-		"Part-time | ID: %d | Name: %s | Hourly rate: %.2f | Hours worked: %.2f",
-		employee.ID,
-		employee.Name,
-		employee.HourlyRate,
-		employee.HoursWorked,
-	)
+	return fmt.Sprint("Part-time | ID: ", employee.ID, " | Name: ", employee.Name,
+		" | Hourly rate: ", employee.HourlyRate, " | Hours worked: ", employee.HoursWorked)
 }
 
 type Company struct {
@@ -75,18 +64,18 @@ func Demo() {
 	company := NewCompany()
 	full := FullTimeEmployee{ID: 1, Name: "Anna", MonthlySalary: 300000}
 	part := PartTimeEmployee{ID: 2, Name: "Ali", HourlyRate: 2000, HoursWorked: 40}
-	err := company.AddEmployee(full.ID, full)
 
+	err := company.AddEmployee(full.ID, full)
 	if err != nil {
 		fmt.Println("Error:", err)
 		return
 	}
 
 	err = company.AddEmployee(part.ID, part)
-
 	if err != nil {
 		fmt.Println("Error:", err)
 		return
 	}
+
 	company.ListEmployees()
 }
