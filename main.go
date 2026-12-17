@@ -27,7 +27,10 @@ func readLine(prompt string) string {
 
 func main() {
 	bookLibrary := library.NewLibrary()
-	account := bank.BankAccount{AccountNumber: "A1", HolderName: "Alua Rakhimzhanova"}
+	account := bank.BankAccount{}
+	account.AccountNumber = "A1"
+	account.HolderName = "Alua Rakhimzhanova"
+
 	for {
 		fmt.Println(`=== Main Menu ===
 1. Library
@@ -114,6 +117,15 @@ func libraryMenu(bookLibrary *library.Library) {
 	}
 }
 
+func readAmount() float64 {
+	input := readLine("Amount: ")
+	amount, err := strconv.ParseFloat(input, 64)
+	if err != nil {
+		return 0
+	}
+	return amount
+}
+
 func bankMenu(account *bank.BankAccount) {
 	for {
 		fmt.Println(`=== Bank ===
@@ -124,23 +136,22 @@ func bankMenu(account *bank.BankAccount) {
 0. Back`)
 		choice := readLine("> ")
 		switch choice {
-		case "1", "2":
-			input := readLine("Amount: ")
-			amount, err := strconv.ParseFloat(input, 64)
-			if err != nil {
-				fmt.Println("Invalid amount.")
-				continue
-			}
-			if choice == "1" {
-				err = account.Deposit(amount)
-			} else {
-				err = account.Withdraw(amount)
-			}
+		case "1":
+			amount := readAmount()
+			err := account.Deposit(amount)
 			if err != nil {
 				fmt.Println("Error:", err)
 			} else {
-				balance := account.GetBalance()
-				fmt.Printf("Balance: %.2f\n", balance)
+				fmt.Printf("Balance: %.2f\n", account.GetBalance())
+			}
+
+		case "2":
+			amount := readAmount()
+			err := account.Withdraw(amount)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Printf("Balance: %.2f\n", account.GetBalance())
 			}
 
 		case "3":
