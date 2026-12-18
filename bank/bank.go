@@ -12,12 +12,27 @@ type BankAccount struct {
 	Transactions  []string
 }
 
-func (account *BankAccount) Deposit(amount float64) error {
-	if !(amount > 0) {
+func roundMoney(value float64) float64 {
+	return math.Round(value*100) / 100
+}
+
+func checkAmount(amount float64) error {
+	if !(amount > 0) || amount > math.MaxFloat64 {
 		return fmt.Errorf("enter a valid positive amount")
 	}
+	if amount != roundMoney(amount) {
+		return fmt.Errorf("use at most two decimal places")
+	}
+	return nil
+}
 
-	newBalance := account.Balance + amount
+func (account *BankAccount) Deposit(amount float64) error {
+	err := checkAmount(amount)
+	if err != nil {
+		return err
+	}
+
+	newBalance := roundMoney(account.Balance + amount)
 	if newBalance > math.MaxFloat64 {
 		return fmt.Errorf("amount too large")
 	}
@@ -28,14 +43,15 @@ func (account *BankAccount) Deposit(amount float64) error {
 }
 
 func (account *BankAccount) Withdraw(amount float64) error {
-	if !(amount > 0) {
-		return fmt.Errorf("enter a valid positive amount")
+	err := checkAmount(amount)
+	if err != nil {
+		return err
 	}
 
 	if amount > account.Balance {
 		return fmt.Errorf("not enough money")
 	}
-	account.Balance -= amount
+	account.Balance = roundMoney(account.Balance - amount)
 	transaction := fmt.Sprintf("Withdraw: %.2f", amount)
 	account.Transactions = append(account.Transactions, transaction)
 	return nil
