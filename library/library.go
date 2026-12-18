@@ -14,9 +14,9 @@ type Library struct {
 }
 
 func NewLibrary() *Library {
-	return &Library{
-		books: make(map[string]Book),
-	}
+	var l Library
+	l.books = make(map[string]Book)
+	return &l
 }
 
 func (l *Library) AddBook(book Book) error {
@@ -41,11 +41,10 @@ func (l *Library) AddBook(book Book) error {
 }
 
 func (l *Library) BorrowBook(id string) error {
-	_, exists := l.books[id]
+	book, exists := l.books[id]
 	if !exists {
 		return fmt.Errorf("Book not found")
 	}
-	book := l.books[id]
 	if book.IsBorrowed {
 		return fmt.Errorf("book is already borrowed")
 	}
@@ -55,11 +54,10 @@ func (l *Library) BorrowBook(id string) error {
 }
 
 func (l *Library) ReturnBook(id string) error {
-	_, exists := l.books[id]
+	book, exists := l.books[id]
 	if !exists {
 		return fmt.Errorf("Book not found")
 	}
-	book := l.books[id]
 	if !book.IsBorrowed {
 		return fmt.Errorf("book is not borrowed")
 	}

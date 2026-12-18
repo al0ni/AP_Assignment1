@@ -34,9 +34,9 @@ type Company struct {
 }
 
 func NewCompany() *Company {
-	return &Company{
-		employees: make(map[uint64]Employee),
-	}
+	var company Company
+	company.employees = make(map[uint64]Employee)
+	return &company
 }
 
 func (company *Company) AddEmployee(id uint64, employee Employee) error {

@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"strconv"
 	"strings"
 
 	"github.com/al0ni/assignment1/bank"
@@ -17,12 +16,10 @@ var scanner = bufio.NewScanner(os.Stdin)
 
 func readLine(prompt string) string {
 	fmt.Print(prompt)
-	ok := scanner.Scan()
-	if !ok {
+	if !scanner.Scan() {
 		os.Exit(0)
 	}
-	line := scanner.Text()
-	return strings.TrimSpace(line)
+	return strings.TrimSpace(scanner.Text())
 }
 
 func main() {
@@ -38,8 +35,7 @@ func main() {
 3. Company
 4. Bank
 0. Exit`)
-		choice := readLine("> ")
-		switch choice {
+		switch readLine("> ") {
 		case "1":
 			libraryMenu(bookLibrary)
 
@@ -60,6 +56,14 @@ func main() {
 	}
 }
 
+func showResult(err error, message string) {
+	if err != nil {
+		fmt.Println("Error:", err)
+	} else {
+		fmt.Println(message)
+	}
+}
+
 func libraryMenu(bookLibrary *library.Library) {
 	for {
 		fmt.Println(`=== Library ===
@@ -68,37 +72,24 @@ func libraryMenu(bookLibrary *library.Library) {
 3. Return book
 4. List available books
 0. Back`)
-		choice := readLine("> ")
-		switch choice {
+		switch readLine("> ") {
 		case "1":
 			book := library.Book{}
 			book.ID = readLine("ID: ")
 			book.Title = readLine("Title: ")
 			book.Author = readLine("Author: ")
 			err := bookLibrary.AddBook(book)
-			if err != nil {
-				fmt.Println("Error:", err)
-			} else {
-				fmt.Println("Book added.")
-			}
+			showResult(err, "Book added.")
 
 		case "2":
 			id := readLine("ID: ")
 			err := bookLibrary.BorrowBook(id)
-			if err != nil {
-				fmt.Println("Error:", err)
-			} else {
-				fmt.Println("Book borrowed.")
-			}
+			showResult(err, "Book borrowed.")
 
 		case "3":
 			id := readLine("ID: ")
 			err := bookLibrary.ReturnBook(id)
-			if err != nil {
-				fmt.Println("Error:", err)
-			} else {
-				fmt.Println("Book returned.")
-			}
+			showResult(err, "Book returned.")
 
 		case "4":
 			available := bookLibrary.ListAvailableBooks()
@@ -117,15 +108,6 @@ func libraryMenu(bookLibrary *library.Library) {
 	}
 }
 
-func readAmount() float64 {
-	input := readLine("Amount: ")
-	amount, err := strconv.ParseFloat(input, 64)
-	if err != nil {
-		return 0
-	}
-	return amount
-}
-
 func bankMenu(account *bank.BankAccount) {
 	for {
 		fmt.Println(`=== Bank ===
@@ -136,23 +118,25 @@ func bankMenu(account *bank.BankAccount) {
 0. Back`)
 		choice := readLine("> ")
 		switch choice {
-		case "1":
-			amount := readAmount()
-			err := account.Deposit(amount)
+		case "1", "2":
+			input := readLine("Amount: ")
+			var amount float64
+			_, err := fmt.Sscanln(input, &amount)
 			if err != nil {
-				fmt.Println("Error:", err)
-			} else {
-				fmt.Printf("Balance: %.2f\n", account.GetBalance())
+				fmt.Println("Invalid amount.")
+				continue
 			}
 
-		case "2":
-			amount := readAmount()
-			err := account.Withdraw(amount)
+			if choice == "1" {
+				err = account.Deposit(amount)
+			} else {
+				err = account.Withdraw(amount)
+			}
 			if err != nil {
 				fmt.Println("Error:", err)
-			} else {
-				fmt.Printf("Balance: %.2f\n", account.GetBalance())
+				continue
 			}
+			fmt.Printf("Balance: %.2f\n", account.GetBalance())
 
 		case "3":
 			balance := account.GetBalance()

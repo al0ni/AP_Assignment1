@@ -17,8 +17,12 @@ func roundMoney(value float64) float64 {
 }
 
 func checkAmount(amount float64) error {
-	if !(amount > 0) || amount > math.MaxFloat64 {
+	positive := amount > 0
+	if !positive {
 		return fmt.Errorf("enter a valid positive amount")
+	}
+	if amount > math.MaxFloat64 {
+		return fmt.Errorf("amount too large")
 	}
 	if amount != roundMoney(amount) {
 		return fmt.Errorf("use at most two decimal places")
