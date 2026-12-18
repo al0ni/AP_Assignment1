@@ -60,7 +60,7 @@ func (company *Company) ListEmployees() {
 	}
 }
 
-func Demo() {
+func ShowEmployees() {
 	company := NewCompany()
 	full := FullTimeEmployee{ID: 1, Name: "Anna", MonthlySalary: 300000}
 	part := PartTimeEmployee{ID: 2, Name: "Ali", HourlyRate: 2000, HoursWorked: 40}

@@ -44,10 +44,10 @@ func main() {
 			libraryMenu(bookLibrary)
 
 		case "2":
-			shapes.Demo()
+			shapes.ShowShapes()
 
 		case "3":
-			company.Demo()
+			company.ShowEmployees()
 
 		case "4":
 			bankMenu(&account)

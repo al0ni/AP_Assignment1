@@ -10,7 +10,7 @@ type Shape interface {
 	Perimeter() float64
 }
 
-func Demo() {
+func ShowShapes() {
 	figures := []Shape{
 		Rectangle{Width: 3, Height: 4},
 		Circle{Radius: 1},
