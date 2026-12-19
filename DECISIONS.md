@@ -95,4 +95,4 @@ Nothing found in class.
 
 ### What I changed after the checkpoint
 
-(Write it here after you fix things, then commit.)
+Assiya said the names `full` and `part` could be clearer. I renamed them to `fullTime` and `partTime` in `ShowEmployees` in `company/company.go`. I ran the Company menu again and checked that it still showed the same details for Anna and Ali.

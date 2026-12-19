@@ -62,16 +62,16 @@ func (company *Company) ListEmployees() {
 
 func ShowEmployees() {
 	company := NewCompany()
-	full := FullTimeEmployee{ID: 1, Name: "Anna", MonthlySalary: 300000}
-	part := PartTimeEmployee{ID: 2, Name: "Ali", HourlyRate: 2000, HoursWorked: 40}
+	fullTime := FullTimeEmployee{ID: 1, Name: "Anna", MonthlySalary: 300000}
+	partTime := PartTimeEmployee{ID: 2, Name: "Ali", HourlyRate: 2000, HoursWorked: 40}
 
-	err := company.AddEmployee(full.ID, full)
+	err := company.AddEmployee(fullTime.ID, fullTime)
 	if err != nil {
 		fmt.Println("Error:", err)
 		return
 	}
 
-	err = company.AddEmployee(part.ID, part)
+	err = company.AddEmployee(partTime.ID, partTime)
 	if err != nil {
 		fmt.Println("Error:", err)
 		return
