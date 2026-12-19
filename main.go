@@ -35,7 +35,8 @@ func main() {
 3. Company
 4. Bank
 0. Exit`)
-		switch readLine("> ") {
+		choice := readLine("> ")
+		switch choice {
 		case "1":
 			libraryMenu(bookLibrary)
 
@@ -72,7 +73,8 @@ func libraryMenu(bookLibrary *library.Library) {
 3. Return book
 4. List available books
 0. Back`)
-		switch readLine("> ") {
+		choice := readLine("> ")
+		switch choice {
 		case "1":
 			book := library.Book{}
 			book.ID = readLine("ID: ")
@@ -108,6 +110,24 @@ func libraryMenu(bookLibrary *library.Library) {
 	}
 }
 
+func readAmount() float64 {
+	input := readLine("Amount: ")
+	var amount float64
+	_, err := fmt.Sscanln(input, &amount)
+	if err != nil {
+		return 0
+	}
+	return amount
+}
+
+func showBankResult(err error, balance float64) {
+	if err != nil {
+		fmt.Println("Error:", err)
+	} else {
+		fmt.Printf("Balance: %.2f\n", balance)
+	}
+}
+
 func bankMenu(account *bank.BankAccount) {
 	for {
 		fmt.Println(`=== Bank ===
@@ -118,25 +138,15 @@ func bankMenu(account *bank.BankAccount) {
 0. Back`)
 		choice := readLine("> ")
 		switch choice {
-		case "1", "2":
-			input := readLine("Amount: ")
-			var amount float64
-			_, err := fmt.Sscanln(input, &amount)
-			if err != nil {
-				fmt.Println("Invalid amount.")
-				continue
-			}
+		case "1":
+			amount := readAmount()
+			err := account.Deposit(amount)
+			showBankResult(err, account.GetBalance())
 
-			if choice == "1" {
-				err = account.Deposit(amount)
-			} else {
-				err = account.Withdraw(amount)
-			}
-			if err != nil {
-				fmt.Println("Error:", err)
-				continue
-			}
-			fmt.Printf("Balance: %.2f\n", account.GetBalance())
+		case "2":
+			amount := readAmount()
+			err := account.Withdraw(amount)
+			showBankResult(err, account.GetBalance())
 
 		case "3":
 			balance := account.GetBalance()

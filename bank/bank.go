@@ -21,9 +21,6 @@ func checkAmount(amount float64) error {
 	if !positive {
 		return fmt.Errorf("enter a valid positive amount")
 	}
-	if amount > math.MaxFloat64 {
-		return fmt.Errorf("amount too large")
-	}
 	if amount != roundMoney(amount) {
 		return fmt.Errorf("use at most two decimal places")
 	}
@@ -37,7 +34,7 @@ func (account *BankAccount) Deposit(amount float64) error {
 	}
 
 	newBalance := roundMoney(account.Balance + amount)
-	if newBalance > math.MaxFloat64 {
+	if math.IsInf(newBalance, 0) {
 		return fmt.Errorf("amount too large")
 	}
 	account.Balance = newBalance
